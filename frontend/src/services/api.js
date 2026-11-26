@@ -1,7 +1,16 @@
 import axios from 'axios';
 
+// Standardize base URL: if VITE_API_URL doesn't end with /api/v1, append it
+let rawBaseUrl = import.meta.env.VITE_API_URL || 'https://defaultguard-backend.onrender.com/api/v1';
+if (rawBaseUrl.endsWith('/')) {
+  rawBaseUrl = rawBaseUrl.slice(0, -1);
+}
+if (!rawBaseUrl.endsWith('/api/v1') && !rawBaseUrl.endsWith('/api')) {
+  rawBaseUrl = `${rawBaseUrl}/api/v1`;
+}
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api/v1',
+  baseURL: rawBaseUrl,
   headers: {
     'Content-Type': 'application/json',
   },
