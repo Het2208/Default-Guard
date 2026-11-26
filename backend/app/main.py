@@ -44,6 +44,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Root endpoint
+@app.get("/", tags=["Health"])
+def root():
+    return {
+        "service": "DefaultGuard API",
+        "status": "online",
+        "documentation": "/docs",
+        "version": "1.0.0"
+    }
+
 # Health Check
 @app.get("/api/v1/health", tags=["Health"])
 def health_check():
