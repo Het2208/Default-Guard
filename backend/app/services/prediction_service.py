@@ -172,6 +172,7 @@ class PredictionService:
 
         # 6. Save in database
         now = datetime.utcnow()
+        model_version_name = f"{type(model).__name__}_v1.0"
         record = PredictionRecord(
             application_id=app_id,
             input_data=input_data.model_dump(mode="json"),
@@ -181,7 +182,7 @@ class PredictionService:
             non_default_probability=round(non_default_prob, 4),
             risk_level=risk_level,
             top_factors=top_factors_json,
-            model_version="BalancedRandomForest_v1.0",
+            model_version=model_version_name,
             created_at=now,
         )
         db.add(record)
@@ -199,7 +200,7 @@ class PredictionService:
             risk_level=risk_level,
             top_factors=top_factors,
             created_at=now,
-            model_version="BalancedRandomForest_v1.0"
+            model_version=model_version_name
         )
 
 prediction_service = PredictionService()

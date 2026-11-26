@@ -91,7 +91,7 @@ class ModelService:
             "feature_names": self.feature_names,
             "classes": self.classes,
             "supports_probability": callable(getattr(m, "predict_proba", None)),
-            "model_version": "BalancedRandomForest_v1.0"
+            "model_version": f"{type(m).__name__}_v1.0"
         }
 
 model_service = ModelService()
